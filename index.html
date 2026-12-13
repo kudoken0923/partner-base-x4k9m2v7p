@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Partner Base｜案件一覧</title>
+<style>
+:root{--navy:#14213d;--gold:#c9a227;--bg:#f7f5ef;--card:#fff;--ink:#222;--mut:#666;--line:#e5e0d0}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:var(--navy);color:#fff;padding:44px 20px 36px;text-align:center}
+header .k{letter-spacing:.35em;font-size:12px;color:var(--gold)}
+header h1{margin:8px 0 6px;font-size:34px}
+header p{margin:0;color:#cfd6e4;font-size:15px}
+main{max-width:880px;margin:0 auto;padding:28px 18px 70px}
+.note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 18px;font-size:14px;color:#5a4a1f;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,33,61,.12)}
+.card .tag{display:inline-block;background:var(--navy);color:#fff;font-size:11px;padding:2px 10px;border-radius:99px}
+.card h2{margin:10px 0 6px;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.card .reward{margin-top:14px;font-size:15px}.card .reward b{color:var(--navy);font-size:19px}
+.card .more{margin-top:10px;color:var(--gold);font-weight:700;font-size:14px}
+.detail{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+.detail h2{margin:6px 0 4px;font-size:26px}
+.detail h3{margin:26px 0 8px;font-size:17px;border-left:4px solid var(--gold);padding-left:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#faf7ec;width:34%;white-space:nowrap}
+.back{display:inline-block;margin-bottom:18px;color:var(--navy);font-weight:700;cursor:pointer}
+.prep{color:var(--mut);background:#f4f2ea;border-radius:10px;padding:12px 16px;font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px}
+.cta{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:15px;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+<div class="k">BUSINESS PARTNER BASE</div>
+<h1>Partner Base</h1>
+<p>みんなが使える案件を、ここにまとめています。</p>
+</header>
+<main>
+<div id="listView">
+<div class="note">気になる案件をタップすると、しくみ・トスアップの仕方・ロイヤリティの詳細が見られます。報酬額や条件は案件ごとに異なります。最新条件は都度ご確認ください。</div>
+<div class="grid" id="grid"></div>
+</div>
+<div id="detailView"></div>
+</main>
+<footer>Partner Base｜案件の内容・条件は変更される場合があります</footer>
+<script>
+const LINE_URL="https://line.me/R/ti/p/@299zpykp";
+const CASES=[
+{id:"tenshoku-seishain",name:"転職支援（正社員）",tag:"個人向け",target:"求職者・転職検討者",reward:"5〜30万円",rewardType:"ショット",condition:"6ヶ月稼働後（入社企業により異なるため都度確認）",
+mechanism:"転職を検討している方をご紹介いただき、入社・稼働が決まったタイミングで報酬が発生するしくみです。紹介後の面談・選考サポートは専門チームが行うため、パートナーの方は「気になる方をつなぐ」だけで大丈夫です。",
+tossup:"紹介したい方がいたら、Partner Base公式LINEから、案件名「転職支援（正社員）」を記載してご連絡ください。こちらで段取りをご案内します。",
+refs:[]},
+{id:"tenshoku-freelance",name:"転職支援（フリーランス）",tag:"個人向け",target:"求職者・フリーランス転向希望者",reward:"1〜5万円",rewardType:"ストック",condition:"稼働満了月",
+mechanism:"正社員からフリーランスへの転向を考えている方をご紹介いただく案件です。エンジニア・セールスを中心に案件紹介と伴走サポートがあり、稼働が続く間、報酬が積み上がるストック型です。",
+tossup:"紹介したい方がいたら、Partner Base公式LINEから、案件名「転職支援（フリーランス）」を記載してご連絡ください。こちらで段取りをご案内します。",
+refs:[]},
+{id:"taishoku-kyufukin",name:"退職給付金サポート",tag:"個人向け",target:"離職・転職・求職者",reward:"1〜3万円",rewardType:"ショット",condition:"受給される給付金により異なるため都度確認",
+mechanism:"社会保険・雇用保険を活用し、退職後の金銭的な不安を減らす「給付金受給サポート」です。転職・退職・独立を予定している方へ、失業手当（基本手当）・再就職手当・就業促進定着手当などの申請をサポートします。相談・診断は無料、オンライン相談も可能です。受給額は年齢・加入期間・退職理由などで異なり、受給を保証するものではありません。",
+tossup:"紹介したい方がいたら、Partner Base公式LINEから、案件名「退職給付金サポート」を記載してご連絡ください。こちらで段取りをご案内します。",
+refs:[{label:"給付金受給サポート 資料",url:"https://drive.google.com/file/d/1MvBGDbS0TIXlMusJ3AH7B4uXOnMTp6l1/view?usp=sharing"}]},
+{id:"denba",name:"DENBA",tag:"個人・法人向け",target:"DENBAに興味のある方（1週間レンタル希望者）",price:"550,000円／900,000円（税込）",reward:"55,000円／90,000円（10%）",rewardType:"ショット",condition:"着金",
+mechanism:"DENBA Healthは、マットを敷いた空間の電位で体の水分に働きかけ、自律神経のバランスと血流（巡り）をサポートする健康機器です。触れなくても空間の中にいるだけで使え、24時間つけっぱなしOK、家族みんなで同時に使えます。まずは1週間の無料お試しレンタル（ハイグレード、送料3,000円）からご案内し、購入・着金で販売価格の10%が報酬になります。※医療機器ではありません。感じ方には個人差があります。",
+tossup:"紹介したい方がいたら、Partner Base公式LINEから、案件名「DENBA」を記載してご連絡ください。こちらで段取りをご案内します。",
+refs:[{label:"DENBA Health かんたんガイド",url:"https://kudoken0923.github.io/denba-health/"}]},
+{id:"ai-ebook",name:"AI電子書籍作成プログラム",tag:"個人・法人向け",target:"フリーランス・個人事業主・法人",price:"43,780円（税込）",reward:"10,000円（23%）",rewardType:"ショット",condition:"着金",
+mechanism:"AIを使って自分の電子書籍を作り、集客資産にするプログラムです。参加が決まり着金したタイミングで1件あたり10,000円の報酬が発生します。",
+tossup:"紹介したい方がいたら、Partner Base公式LINEから、案件名「AI電子書籍作成プログラム」を記載してご連絡ください。こちらで段取りをご案内します。",
+refs:[{label:"人生を本にするLP",url:"https://kudoken0923.github.io/life-book-lp/"}]},
+{id:"expats-koryukai",name:"エキスパーツ交流会",tag:"個人・法人向け",target:"フリーランス・個人事業主・法人",price:"55,000円（税込）",reward:"22,000円（40%）",rewardType:"ショット",condition:"着金",
+mechanism:"入会金買い切り（月会費・更新料なし）のビジネスコミュニティです。会員一覧で自由に交流でき、サービス紹介・商談・協業相談ができます。交流会や勉強会・セミナーの開催・共催も可能で、統括事務局へのチャット相談や案件紹介の仕組みもあります。入会が決まり着金したタイミングで報酬が発生します。",
+tossup:"紹介したい方がいたら、Partner Base公式LINEから、案件名「エキスパーツ交流会」を記載してご連絡ください。こちらで段取りをご案内します。",
+refs:[{label:"エキスパーツ交流会 公式ページ",url:"https://experts.style/business-networking/"}]}
+];
+const grid=document.getElementById('grid');
+CASES.forEach(c=>{
+  const d=document.createElement('div');d.className='card';d.onclick=()=>show(c.id);
+  d.innerHTML=`<span class="tag">${c.tag}</span><h2>${c.name}</h2><p>対象：${c.target}</p><div class="reward">報酬 <b>${c.reward}</b>（${c.rewardType}）</div><div class="more">詳細を見る →</div>`;
+  grid.appendChild(d);
+});
+function show(id){
+  const c=CASES.find(x=>x.id===id);
+  document.getElementById('listView').style.display='none';
+  const v=document.getElementById('detailView');v.style.display='block';
+  const refs=c.refs.length?c.refs.map(r=>`<p><a href="${r.url}" target="_blank" rel="noopener">${r.label}</a></p>`).join(''):'<div class="prep">参考資料は準備中です。必要な方は公式LINEでお声がけください。</div>';
+  v.innerHTML=`<span class="back" onclick="back()">← 案件一覧へ戻る</span>
+  <div class="detail" style="display:block">
+  <span class="tag" style="background:var(--navy);color:#fff;font-size:11px;padding:2px 10px;border-radius:99px">${c.tag}</span>
+  <h2>${c.name}</h2><p style="color:var(--mut);margin:0">対象：${c.target}</p>
+  <h3>どんな案件？しくみ</h3><p>${c.mechanism}</p>
+  <h3>ロイヤリティ（報酬）</h3>
+  <table>${c.price?`<tr><th>販売価格</th><td>${c.price}</td></tr>`:''}
+  <tr><th>報酬額</th><td>${c.reward}</td></tr>
+  <tr><th>報酬タイプ</th><td>${c.rewardType}</td></tr>
+  <tr><th>発生条件</th><td>${c.condition}</td></tr></table>
+  <h3>トスアップの仕方</h3><p>${c.tossup}</p>
+  <h3>参考資料</h3>${refs}
+  <a class="cta" href="${LINE_URL}" target="_blank" rel="noopener">Partner Base公式LINEで相談する</a>
+  </div>`;
+  window.scrollTo(0,0);location.hash=id;
+}
+function back(){document.getElementById('detailView').style.display='none';document.getElementById('listView').style.display='block';location.hash='';window.scrollTo(0,0);}
+if(location.hash){const id=location.hash.slice(1);if(CASES.some(c=>c.id===id))show(id);}
+</script>
+</body>
+</html>
