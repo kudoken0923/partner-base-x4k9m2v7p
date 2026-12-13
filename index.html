@@ -79,7 +79,7 @@ refs:[{label:"エキスパーツ交流会 紹介ページ",url:"expats.html"}]}
 const grid=document.getElementById('grid');
 CASES.forEach(c=>{
   const d=document.createElement('div');d.className='card';d.onclick=()=>show(c.id);
-  d.innerHTML=`<img src="${c.icon}" alt="${c.name}"><span class="tag">${c.tag}</span><img class="hero" src="${c.icon}" alt="${c.name}"><h2>${c.name}</h2><p>対象：${c.target}</p><div class="reward">報酬 <b>${c.reward}</b>（${c.rewardType}）</div><div class="more">詳細を見る →</div>`;
+  d.innerHTML=`<img src="${c.icon}" alt="${c.name}"><span class="tag">${c.tag}</span><h2>${c.name}</h2><p>対象：${c.target}</p><div class="reward">報酬 <b>${c.reward}</b>（${c.rewardType}）</div><div class="more">詳細を見る →</div>`;
   grid.appendChild(d);
 });
 function show(id){
