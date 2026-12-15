@@ -75,7 +75,7 @@ refs:[{label:"AI電子書籍作成プログラム 紹介ページ",url:"ai-ebook
 {id:"expats-koryukai",icon:"icons/icon-expats.webp",name:"エキスパーツ交流会",tag:"個人・法人向け",target:"フリーランス・個人事業主・法人",price:"55,000円（税込）",reward:"22,000円",rewardType:"成約時に1回",condition:"着金",
 mechanism:"2027年末に会員2,000名を目標に立ち上がった交流会で、買い切りで入会できるのは初期100名だけです。今がめちゃくちゃチャンスです。入会金買い切り（月会費・更新料なし）のビジネスコミュニティです。会員一覧で自由に交流でき、サービス紹介・商談・協業相談ができます。交流会や勉強会・セミナーの開催・共催も可能で、統括事務局へのチャット相談や案件紹介の仕組みもあります。入会が決まり着金したタイミングで報酬が発生します。エキスパーツに込めた想い：1万人以上のスモールビジネスオーナーとのやり取りの中で、「資金があれば」「集客さえできれば」「もっと早く知っていれば」というお声を何度も耳にしました。スモールビジネスだからこそできることもたくさんあるのに、ビジネスは機会や運に左右される割合があまりにも大きい。でも、必要な知識や機会、サポートを共有できれば、スモールビジネスはもっと強くなれる。そんな思いから、エキスパーツは生まれました。",
 tossup:"紹介したい方がいたら、Partner Base公式LINEから、案件名「エキスパーツ交流会」を記載してご連絡ください。こちらで段取りをご案内します。※HPから直接申し込むと報酬が入らなくなります。必ずPartner Base公式LINEからトスアップしてください。",
-refs:[{label:"エキスパーツ交流会 紹介ページ",url:"expats.html"},{label:"エキスパーツ交流会HP",url:"https://experts.style/business-networking/"}]}
+refs:[{label:"エキスパーツ交流会 紹介ページ",url:"expats.html"},{label:"エキスパーツ交流会HP",url:"https://experts.style/business-networking/",note:"※HPから直接申し込むと報酬が入らなくなります。必ずPartner Base公式LINEからトスアップしてください。"}]}
 ];
 const grid=document.getElementById('grid');
 CASES.forEach(c=>{
@@ -87,7 +87,7 @@ function show(id){
   const c=CASES.find(x=>x.id===id);
   document.getElementById('listView').style.display='none';
   const v=document.getElementById('detailView');v.style.display='block';
-  const refs=c.refs.length?c.refs.map(r=>`<p><a href="${r.url}" target="_blank" rel="noopener">${r.label}</a></p>`).join(''):'<div class="prep">参考資料は準備中です。必要な方は公式LINEでお声がけください。</div>';
+  const refs=c.refs.length?c.refs.map(r=>`<p><a href="${r.url}" target="_blank" rel="noopener">${r.label}</a>${r.note?`<br><span style="color:#b00020;font-weight:700;font-size:13px">${r.note}</span>`:''}</p>`).join(''):'<div class="prep">参考資料は準備中です。必要な方は公式LINEでお声がけください。</div>';
   v.innerHTML=`<span class="back" onclick="back()">← 案件一覧へ戻る</span>
   <div class="detail" style="display:block">
   <span class="tag" style="background:var(--navy);color:#fff;font-size:11px;padding:2px 10px;border-radius:99px">${c.tag}</span>
